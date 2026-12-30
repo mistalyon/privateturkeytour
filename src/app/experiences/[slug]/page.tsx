@@ -7,10 +7,9 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ProseSections } from "@/components/prose-sections";
 import { RelatedLinks } from "@/components/related-links";
-import {
-  getExperience,
-  getExperienceSlugs,
-} from "@/content/experiences";
+import { getExperienceSlugs } from "@/content/experiences";
+import { TourPrice } from "@/components/tour-price";
+import { getLiveExperience } from "@/lib/monetion/live";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
@@ -25,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const experience = getExperience(slug);
+  const experience = await getLiveExperience(slug);
   if (!experience) return {};
 
   return buildMetadata({
@@ -42,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ExperiencePage({ params }: Props) {
   const { slug } = await params;
-  const experience = getExperience(slug);
+  const experience = await getLiveExperience(slug);
   if (!experience) notFound();
 
   const breadcrumbs = [
@@ -96,6 +95,8 @@ export default async function ExperiencePage({ params }: Props) {
           />
         </div>
       </section>
+
+      <TourPrice price={experience.livePrice} />
 
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-[1100px] gap-12 lg:grid-cols-[0.85fr_1.15fr]">

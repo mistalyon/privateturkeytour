@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { RelatedLinks } from "@/components/related-links";
 import { itineraries } from "@/content/itineraries";
+import { listLiveItineraries } from "@/lib/monetion/live";
 import { keywordList, pageKeywords } from "@/content/keywords";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -23,7 +24,8 @@ const breadcrumbs = [
   { name: "Itineraries", href: "/itineraries" },
 ];
 
-export default function ItinerariesPage() {
+export default async function ItinerariesPage() {
+  const itineraries = await listLiveItineraries();
   return (
     <main>
       <JsonLd

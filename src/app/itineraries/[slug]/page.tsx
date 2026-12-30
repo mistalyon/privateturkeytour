@@ -8,11 +8,9 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ProseSections } from "@/components/prose-sections";
 import { RelatedLinks } from "@/components/related-links";
-import {
-  getItinerary,
-  getItinerarySlugs,
-  itineraries,
-} from "@/content/itineraries";
+import { getItinerarySlugs, itineraries } from "@/content/itineraries";
+import { TourPrice } from "@/components/tour-price";
+import { getLiveItinerary } from "@/lib/monetion/live";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -30,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const itinerary = getItinerary(slug);
+  const itinerary = await getLiveItinerary(slug);
   if (!itinerary) return {};
 
   return buildMetadata({
@@ -48,7 +46,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ItineraryPage({ params }: Props) {
   const { slug } = await params;
-  const itinerary = getItinerary(slug);
+  const itinerary = await getLiveItinerary(slug);
   if (!itinerary) notFound();
 
   const breadcrumbs = [
@@ -95,6 +93,8 @@ export default async function ItineraryPage({ params }: Props) {
           />
         </div>
       </section>
+
+      <TourPrice price={itinerary.livePrice} />
 
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-[1100px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
