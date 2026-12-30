@@ -81,6 +81,8 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <WhatsAppCta />
+        {/* MoniChat live support pill (Monetion inbox) */}
+        <script src="https://monetionpro.com/w/v1/monichat.js" data-key="pk_ls_privateturkeytour" async />
       </body>
     </html>
   );
