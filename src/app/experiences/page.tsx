@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { RelatedLinks } from "@/components/related-links";
 import { experiences } from "@/content/experiences";
+import { listLiveExperiences } from "@/lib/monetion/live";
 import { keywordList, pageKeywords } from "@/content/keywords";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -25,7 +26,8 @@ const breadcrumbs = [
   { name: "Experiences", href: "/experiences" },
 ];
 
-export default function ExperiencesPage() {
+export default async function ExperiencesPage() {
+  const experiences = await listLiveExperiences();
   return (
     <main>
       <JsonLd
