@@ -36,6 +36,8 @@ function parsePayload(raw: unknown, fetchedAt: string): LiveSite | null {
       siteKey: typeof o.siteKey === "string" ? o.siteKey : null,
       path: typeof o.path === "string" ? o.path : null,
       kind: typeof o.kind === "string" ? o.kind : "tour",
+      currency: typeof o.currency === "string" ? o.currency : null,
+      priceFrom: typeof o.priceFrom === "number" ? o.priceFrom : null,
     };
     offers[offer.slug] = offer;
     if (offer.siteKey) offersBySiteKey[offer.siteKey] = offer;
@@ -45,7 +47,7 @@ function parsePayload(raw: unknown, fetchedAt: string): LiveSite | null {
     if (typeof v === "string") profile[k] = v;
   }
   const lead = asRecord(j.routing).leadEmail;
-  const currency = normalizeCurrency(j.currency ?? asRecord(j.commerce).currency ?? profile.currency, "EUR");
+  const currency = normalizeCurrency(j.defaultCurrency ?? j.currency ?? asRecord(j.commerce).currency ?? profile.currency, "USD");
   const updatedAt =
     (typeof j.updatedAt === "string" && j.updatedAt) ||
     (typeof j.profileVersion === "number" ? fetchedAt : fetchedAt);

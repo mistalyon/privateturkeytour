@@ -6,6 +6,9 @@ export type MonetionOffer = {
   siteKey?: string | null;
   path?: string | null;
   kind?: string;
+  /** Resolved by Monetion: offer currency, else site default currency. */
+  currency?: string | null;
+  priceFrom?: number | null;
 };
 
 export type MonetionSitePayload = {
@@ -16,6 +19,7 @@ export type MonetionSitePayload = {
   routing?: { leadEmail?: string | null };
   offers: MonetionOffer[];
   currency?: string;
+  defaultCurrency?: string;
   updatedAt?: string;
 };
 

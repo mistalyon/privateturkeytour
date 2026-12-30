@@ -38,10 +38,10 @@ export function findOffer(live: LiveSite, siteKey: string, slug: string): Moneti
 
 function livePrice(offer: MonetionOffer, live: LiveSite): LivePrice {
   const d = offer.data;
-  const p = num(d.price);
+  const p = num(offer.priceFrom) ?? num(d.price);
   return {
     price: p != null && p > 0 && offer.status !== "paused" ? p : null,
-    currency: normalizeCurrency(d.currency, live.currency || "USD"),
+    currency: normalizeCurrency(offer.currency ?? d.currency, live.currency || "USD"),
     priceUnit: d.priceUnit === "group" ? "group" : "person",
     priceNote: str(d.priceNote),
   };
